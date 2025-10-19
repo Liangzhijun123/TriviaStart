@@ -4,16 +4,21 @@ module.exports = {
     "./src/**/*.{js,jsx,ts,tsx}",
     "./public/index.html"
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // Custom game colors
-        'game-primary': '#667eea',
-        'game-secondary': '#764ba2',
-        'game-accent': '#f093fb',
-        'game-success': '#4ade80',
-        'game-warning': '#fbbf24',
-        'game-error': '#ef4444',
+        // Bright, energetic game colors
+        'game-primary': '#fbbf24', // Bright yellow
+        'game-secondary': '#a855f7', // Bright purple  
+        'game-accent': '#3b82f6', // Bright blue
+        'game-success': '#10b981', // Bright green
+        'game-warning': '#f59e0b', // Bright orange
+        'game-error': '#ef4444', // Bright red
+        'game-pink': '#ec4899', // Bright pink
+        'game-cyan': '#06b6d4', // Bright cyan
+        'game-lime': '#84cc16', // Bright lime
+        'game-indigo': '#6366f1', // Bright indigo
       },
       fontFamily: {
         'game': ['Comic Neue', 'cursive'],
@@ -29,6 +34,8 @@ module.exports = {
         'slide-in-up': 'slide-in-up 0.5s ease-out',
         'fade-in': 'fade-in 0.5s ease-out',
         'wiggle': 'wiggle 1s ease-in-out infinite',
+        'rainbow-glow': 'rainbow-glow 3s ease-in-out infinite',
+        'sparkle': 'sparkle 2s ease-in-out infinite',
       },
       keyframes: {
         float: {
@@ -54,8 +61,20 @@ module.exports = {
           'to': { opacity: '1' },
         },
         wiggle: {
-          '0%, 100%': { transform: 'rotate(-3deg)' },
-          '50%': { transform: 'rotate(3deg)' },
+          '0%, 100%': { transform: 'rotate(-5deg) scale(1)' },
+          '25%': { transform: 'rotate(5deg) scale(1.05)' },
+          '50%': { transform: 'rotate(-3deg) scale(1.02)' },
+          '75%': { transform: 'rotate(3deg) scale(1.05)' },
+        },
+        'rainbow-glow': {
+          '0%': { boxShadow: '0 0 20px rgba(251, 191, 36, 0.8)' },
+          '33%': { boxShadow: '0 0 20px rgba(168, 85, 247, 0.8)' },
+          '66%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)' },
+          '100%': { boxShadow: '0 0 20px rgba(251, 191, 36, 0.8)' },
+        },
+        sparkle: {
+          '0%, 100%': { opacity: '0', transform: 'scale(0) rotate(0deg)' },
+          '50%': { opacity: '1', transform: 'scale(1) rotate(180deg)' },
         },
       },
       spacing: {
@@ -117,13 +136,18 @@ module.exports = {
           textShadow: '3px 3px 6px rgba(0, 0, 0, 0.2)',
         },
         '.game-gradient': {
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          background: 'linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #3b82f6 100%)',
         },
         '.winner-gradient': {
-          background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
+          background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ec4899 100%)',
         },
         '.board-gradient': {
-          background: 'linear-gradient(135deg, #e0f2fe 0%, #f3e5f5 50%, #fce4ec 100%)',
+          background: 'linear-gradient(135deg, #fef3c7 0%, #e0e7ff 50%, #ddd6fe 100%)',
+        },
+        '.energetic-gradient': {
+          background: 'linear-gradient(45deg, #fbbf24, #ec4899, #a855f7, #3b82f6, #10b981)',
+          backgroundSize: '300% 300%',
+          animation: 'gradient-shift 3s ease infinite',
         },
       }
       addUtilities(newUtilities)

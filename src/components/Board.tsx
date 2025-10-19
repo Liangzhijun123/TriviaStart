@@ -80,7 +80,7 @@ const Board: React.FC<BoardProps> = ({ players, highlightedTile, onTileClick }) 
       </div>
 
       {/* Game Board */}
-      <div className="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 rounded-3xl p-6 shadow-2xl border-4 border-gray-300">
+      <div className="bg-gradient-to-br from-yellow-100 via-purple-100 to-blue-100 rounded-3xl p-8 shadow-2xl border-4 border-purple-300 relative overflow-hidden">
         <div className="relative">
           {/* Grid Container */}
           <div className="grid grid-cols-6 gap-3 sm:gap-4">
@@ -112,10 +112,17 @@ const Board: React.FC<BoardProps> = ({ players, highlightedTile, onTileClick }) 
           {highlightedTile !== undefined && (
             <div className="absolute inset-0 pointer-events-none">
               <div
-                className="absolute w-2 h-2 bg-yellow-400 rounded-full animate-ping"
+                className="absolute w-6 h-6 bg-gradient-to-br from-yellow-300 to-orange-500 rounded-full animate-ping shadow-lg"
                 style={{
                   top: `${(spiralPath[highlightedTile]?.row || 0) * 16.67 + 8.33}%`,
                   left: `${(spiralPath[highlightedTile]?.col || 0) * 16.67 + 8.33}%`,
+                }}
+              />
+              <div
+                className="absolute w-4 h-4 bg-yellow-400 rounded-full animate-bounce"
+                style={{
+                  top: `${(spiralPath[highlightedTile]?.row || 0) * 16.67 + 9.33}%`,
+                  left: `${(spiralPath[highlightedTile]?.col || 0) * 16.67 + 9.33}%`,
                 }}
               />
             </div>

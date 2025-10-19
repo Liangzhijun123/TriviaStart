@@ -51,6 +51,34 @@ import {
   hasPlayerAnsweredQuestion
 } from './core/scoring';
 import { rollDice, submitAnswerAndMove, initializeBoardGame } from './core/boardGame';
+import {
+  createRoom as createKiroRoom,
+  joinRoom as joinKiroRoom,
+  leaveRoom as leaveKiroRoom,
+  getRooms as getKiroRooms,
+  syncState as syncKiroState,
+  postGameResult as postKiroGameResult,
+  simulateGameEnd as simulateKiroGameEnd
+} from './api/kiroMultiplayer';
+import {
+  submitQuestion,
+  getCustomQuestions,
+  voteOnQuestion,
+  reportQuestion,
+  moderateQuestion,
+  getQuestionReports,
+  resolveReport,
+  getApprovedQuestions,
+  getUserStats
+} from './api/customQuestions';
+import {
+  createRoom as kiroCreateRoom,
+  joinRoom as kiroJoinRoom,
+  leaveRoom as kiroLeaveRoom,
+  getRooms as kiroGetRooms,
+  syncState as kiroSyncState,
+  postGameResult as kiroPostGameResult
+} from './api/kiroAPI';
 
 const app = express();
 
@@ -1063,6 +1091,122 @@ router.post<{ roomId: string }, SubmitAnswerResponse | ErrorResponse, SubmitAnsw
     }
   }
 );
+
+// Kiro Multiplayer API Endpoints
+
+/**
+ * POST /api/kiro/rooms/create - Create a new game room
+ */
+router.post('/api/kiro/rooms/create', createKiroRoom);
+
+/**
+ * POST /api/kiro/rooms/join - Join a game room
+ */
+router.post('/api/kiro/rooms/join', joinKiroRoom);
+
+/**
+ * POST /api/kiro/rooms/{roomId}/leave/{playerId} - Leave a game room
+ */
+router.post('/api/kiro/rooms/:roomId/leave/:playerId', leaveKiroRoom);
+
+/**
+ * GET /api/kiro/rooms - Get available public rooms
+ */
+router.get('/api/kiro/rooms', getKiroRooms);
+
+/**
+ * POST /api/kiro/rooms/{roomId}/sync - Sync room state
+ */
+router.post('/api/kiro/rooms/:roomId/sync', syncKiroState);
+
+/**
+ * POST /api/kiro/games/results - Post game results
+ */
+router.post('/api/kiro/games/results', postKiroGameResult);
+
+/**
+ * POST /api/kiro/games/{roomId}/simulate-end - Simulate game end (testing)
+ */
+router.post('/api/kiro/games/:roomId/simulate-end', simulateKiroGameEnd);
+
+// Custom Question System API Endpoints
+
+/**
+ * POST /api/custom-questions/submit - Submit a new custom question
+ */
+router.post('/api/custom-questions/submit', submitQuestion);
+
+/**
+ * GET /api/custom-questions - Get custom questions with filtering
+ */
+router.get('/api/custom-questions', getCustomQuestions);
+
+/**
+ * POST /api/custom-questions/{questionId}/vote - Vote on a custom question
+ */
+router.post('/api/custom-questions/:questionId/vote', voteOnQuestion);
+
+/**
+ * POST /api/custom-questions/{questionId}/report - Report a custom question
+ */
+router.post('/api/custom-questions/:questionId/report', reportQuestion);
+
+/**
+ * POST /api/custom-questions/{questionId}/moderate - Moderate a custom question (moderators only)
+ */
+router.post('/api/custom-questions/:questionId/moderate', moderateQuestion);
+
+/**
+ * GET /api/custom-questions/reports - Get question reports (moderators only)
+ */
+router.get('/api/custom-questions/reports', getQuestionReports);
+
+/**
+ * POST /api/custom-questions/reports/{reportId}/resolve - Resolve a question report (moderators only)
+ */
+router.post('/api/custom-questions/reports/:reportId/resolve', resolveReport);
+
+/**
+ * GET /api/custom-questions/approved - Get approved questions for game use
+ */
+router.get('/api/custom-questions/approved', getApprovedQuestions);
+
+/**
+ * GET /api/custom-questions/user-stats - Get user's question statistics
+ */
+router.get('/api/custom-questions/user-stats', getUserStats);
+
+// Kiro API Integration Endpoints
+
+/**
+ * POST /api/kiro/rooms/create - Create room via Kiro API
+ */
+router.post('/api/kiro/rooms/create', kiroCreateRoom);
+
+/**
+ * POST /api/kiro/rooms/join - Join room via Kiro API
+ */
+router.post('/api/kiro/rooms/join', kiroJoinRoom);
+
+/**
+ * POST /api/kiro/rooms/:roomId/leave/:playerId - Leave room via Kiro API
+ */
+router.post('/api/kiro/rooms/:roomId/leave/:playerId', kiroLeaveRoom);
+
+/**
+ * GET /api/kiro/rooms - Get rooms via Kiro API
+ */
+router.get('/api/kiro/rooms', kiroGetRooms);
+
+/**
+ * POST /api/kiro/rooms/:roomId/sync - Sync game state via Kiro API
+ */
+router.post('/api/kiro/rooms/:roomId/sync', kiroSyncState);
+
+/**
+ * POST /api/kiro/games/results - Post game results via Kiro API
+ */
+router.post('/api/kiro/games/results', kiroPostGameResult);
 
 // Question Management API Endpoints
 

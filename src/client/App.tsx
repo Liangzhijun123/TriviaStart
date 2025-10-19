@@ -3,10 +3,13 @@ import { GameProvider } from "./contexts/GameContext";
 import { NavigationProvider, NavigationGuard } from "./contexts/NavigationContext";
 import { NotificationProvider } from "./components/Notifications";
 import { ErrorBoundary, GameErrorBoundary } from "./components/ErrorBoundary";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import { CustomQuestionProvider } from "./contexts/CustomQuestionContext";
 import LoadingScreen from "./components/LoadingScreen";
 import Lobby from "./components/Lobby";
 import BoardGameRoom from "./components/BoardGameRoom";
 import Results from "./components/Results";
+import { MultiplayerApp } from "./components/multiplayer";
 
 // Loading fallback component
 function LoadingFallback() {
@@ -16,10 +19,12 @@ function LoadingFallback() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <NavigationProvider>
-          <NotificationProvider>
-            <GameProvider>
+      <ThemeProvider>
+        <CustomQuestionProvider>
+          <BrowserRouter>
+            <NavigationProvider>
+              <NotificationProvider>
+                <GameProvider>
               <Routes>
                 {/* Lobby - No authentication required */}
                 <Route 
@@ -27,6 +32,16 @@ export default function App() {
                   element={
                     <ErrorBoundary>
                       <Lobby />
+                    </ErrorBoundary>
+                  } 
+                />
+                
+                {/* Multiplayer Lobby - New Kiro multiplayer system */}
+                <Route 
+                  path="/multiplayer" 
+                  element={
+                    <ErrorBoundary>
+                      <MultiplayerApp />
                     </ErrorBoundary>
                   } 
                 />
@@ -64,10 +79,12 @@ export default function App() {
                 {/* Catch-all route - redirect to lobby */}
                 <Route path="*" element={<Lobby />} />
               </Routes>
-            </GameProvider>
-          </NotificationProvider>
-        </NavigationProvider>
-      </BrowserRouter>
+                </GameProvider>
+              </NotificationProvider>
+            </NavigationProvider>
+          </BrowserRouter>
+        </CustomQuestionProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

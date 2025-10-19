@@ -1,51 +1,61 @@
 {
-  "name": "subreddit-showdown",
+  "name": "triviastart",
   "version": "1.0.0",
   "description": "A multiplayer trivia board game for Reddit communities",
-  "private": true,
+  "main": "dist/server/index.cjs",
+  "scripts": {
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --config src/client/vite.config.ts",
+    "build:server": "vite build --config src/server/vite.config.ts",
+    "dev": "npm run build && devvit playtest r/triviastart_dev",
+    "dev:client": "vite --config src/client/vite.config.ts",
+    "dev:server": "vite build --config src/server/vite.config.ts --watch",
+    "test": "vitest",
+    "test:client": "vitest --config src/client/vite.config.ts",
+    "test:server": "vitest --config src/server/vite.config.ts",
+    "check": "npm run check:client && npm run check:server",
+    "check:client": "tsc --noEmit --project src/client/tsconfig.json",
+    "check:server": "tsc --noEmit --project src/server/tsconfig.json",
+    "launch": "npm run build && devvit upload",
+    "deploy": "npm run build && devvit upload"
+  },
   "dependencies": {
-    "@testing-library/jest-dom": "^5.16.4",
-    "@testing-library/react": "^13.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.11.56",
-    "@types/react": "^18.0.17",
-    "@types/react-dom": "^18.0.6",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
-    "typescript": "^4.7.4",
-    "web-vitals": "^2.1.4"
+    "@devvit/web": "^0.12.0",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.1.0"
   },
   "devDependencies": {
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.3",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.8",
+    "devvit": "^0.12.1",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
     "postcss": "^8.4.16",
-    "tailwindcss": "^3.1.8"
+    "prettier": "^3.4.2",
+    "tailwindcss": "^3.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.0",
+    "vitest": "^2.1.9"
   },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  }
+  "keywords": [
+    "devvit",
+    "reddit",
+    "trivia",
+    "board-game",
+    "multiplayer"
+  ],
+  "author": "",
+  "license": "MIT"
 }

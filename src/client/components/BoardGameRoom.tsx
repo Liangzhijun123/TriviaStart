@@ -8,12 +8,15 @@ import CSSWaitingRoom from "./CSSWaitingRoom";
 import PlayerList from "./PlayerList";
 import Scoreboard from "./Scoreboard";
 import Results from "./Results";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "../contexts/ThemeContext";
 
 type GamePhase = 'waiting' | 'playing' | 'finished' | 'loading';
 
 export default function BoardGameRoom() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
   
   const roomId = searchParams.get('roomId');
   const username = searchParams.get('username');
@@ -251,24 +254,43 @@ export default function BoardGameRoom() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-2 sm:p-4">
+    <div className={`min-h-screen transition-colors duration-300 p-2 sm:p-4 ${
+      isDark 
+        ? 'bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900' 
+        : 'bg-gradient-to-br from-green-50 to-blue-50'
+    }`}>
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-lg shadow-md p-3 sm:p-4 mb-3 sm:mb-4 animate-fade-in" role="banner">
+        <div className={`rounded-lg shadow-md p-3 sm:p-4 mb-3 sm:mb-4 animate-fade-in transition-colors duration-300 ${
+          isDark ? 'bg-gray-800 border border-gray-700' : 'bg-white'
+        }`} role="banner">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
             <div className="min-w-0 flex-1">
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-800 truncate">🎲 Trivia Board Game</h1>
-              <p className="text-gray-600 text-xs sm:text-sm truncate" aria-label={`Room ${roomId?.slice(-6)}, Player ${username}`}>
+              <h1 className={`text-xl sm:text-2xl font-bold truncate transition-colors duration-300 ${
+                isDark ? 'text-white' : 'text-gray-800'
+              }`}>
+                🎲 Trivia Board Game
+              </h1>
+              <p className={`text-xs sm:text-sm truncate transition-colors duration-300 ${
+                isDark ? 'text-gray-300' : 'text-gray-600'
+              }`} aria-label={`Room ${roomId?.slice(-6)}, Player ${username}`}>
                 Room: {roomId?.slice(-6)} | Player: {username}
               </p>
             </div>
-            <button
-              onClick={handleReturnToLobby}
-              className="px-3 py-2 sm:px-4 text-gray-600 hover:text-gray-800 transition-colors text-sm touch-button self-start sm:self-auto focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 rounded"
-              aria-label="Leave room and return to lobby"
-            >
-              ← Leave Room
-            </button>
+            <div className="flex items-center gap-3">
+              <ThemeToggle size="md" />
+              <button
+                onClick={handleReturnToLobby}
+                className={`px-3 py-2 sm:px-4 transition-colors text-sm touch-button self-start sm:self-auto focus:outline-none focus:ring-2 focus:ring-offset-2 rounded ${
+                  isDark 
+                    ? 'text-gray-300 hover:text-white focus:ring-purple-500' 
+                    : 'text-gray-600 hover:text-gray-800 focus:ring-gray-500'
+                }`}
+                aria-label="Leave room and return to lobby"
+              >
+                ← Leave Room
+              </button>
+            </div>
           </div>
         </div>
 

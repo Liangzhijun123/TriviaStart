@@ -201,11 +201,17 @@ const GameApp: React.FC = () => {
 
       case 'playing':
         return (
-          <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
+          <div className="min-h-screen bg-gradient-to-br from-yellow-100 via-purple-100 to-blue-100 p-4 relative overflow-hidden">
+            {/* Background decorative elements */}
+            <div className="absolute top-10 left-10 text-6xl animate-float opacity-20">⭐</div>
+            <div className="absolute top-20 right-20 text-4xl animate-bounce opacity-20">🎯</div>
+            <div className="absolute bottom-20 left-20 text-5xl animate-wiggle opacity-20">🎲</div>
+            <div className="absolute bottom-10 right-10 text-3xl animate-sparkle opacity-20">✨</div>
+            
+            <div className="max-w-7xl mx-auto relative z-10">
+              <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
                 {/* Main Game Area */}
-                <div className="xl:col-span-3 space-y-6">
+                <div className="xl:col-span-3 space-y-8">
                   {/* Board */}
                   <Board
                     players={players}
@@ -214,7 +220,7 @@ const GameApp: React.FC = () => {
 
                   {/* Dice Section */}
                   <div className="flex justify-center">
-                    <div className="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-200">
+                    <div className="bg-gradient-to-br from-white via-yellow-50 to-purple-50 rounded-3xl shadow-2xl p-8 border-4 border-yellow-300">
                       <Dice
                         value={gameState.diceValue}
                         isRolling={gameState.isRolling}
@@ -241,11 +247,17 @@ const GameApp: React.FC = () => {
 
       case 'question':
         return (
-          <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
+          <div className="min-h-screen bg-gradient-to-br from-yellow-100 via-purple-100 to-blue-100 p-4 relative overflow-hidden">
+            {/* Background decorative elements */}
+            <div className="absolute top-10 left-10 text-6xl animate-float opacity-20">⭐</div>
+            <div className="absolute top-20 right-20 text-4xl animate-bounce opacity-20">🎯</div>
+            <div className="absolute bottom-20 left-20 text-5xl animate-wiggle opacity-20">🎲</div>
+            <div className="absolute bottom-10 right-10 text-3xl animate-sparkle opacity-20">✨</div>
+            
+            <div className="max-w-7xl mx-auto relative z-10">
+              <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
                 {/* Main Game Area */}
-                <div className="xl:col-span-3 space-y-6">
+                <div className="xl:col-span-3 space-y-8">
                   <Board
                     players={players}
                     highlightedTile={highlightedTile}
